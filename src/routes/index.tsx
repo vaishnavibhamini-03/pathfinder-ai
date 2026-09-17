@@ -1,24 +1,22 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { HomePage } from "@/pages/Home";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    meta: [
+      { title: "LIFEPath AI — Your Voice. Your Skills. Your Livelihood." },
+      {
+        name: "description",
+        content:
+          "An AI-powered multilingual assistant that understands your skills and interests, and guides you toward suitable training and employment pathways.",
+      },
+      { property: "og:title", content: "LIFEPath AI — Your Voice. Your Skills. Your Livelihood." },
+      {
+        property: "og:description",
+        content:
+          "Multilingual, AI-guided support for skills, training and livelihood decisions.",
+      },
+    ],
+  }),
+  component: HomePage,
 });
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
