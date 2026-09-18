@@ -109,7 +109,7 @@ export async function loginUser(input: {
   // interface can be reviewed end to end. Supabase will reject instead.
   const guest: AuthUser = {
     id: crypto.randomUUID(),
-    full_name: identifier.includes("@") ? identifier.split("@")[0] : identifier,
+    full_name: identifier.includes("@") ? (identifier.split("@")[0] ?? identifier) : identifier,
     identifier,
     preferred_language: "en",
     created_at: new Date().toISOString(),
