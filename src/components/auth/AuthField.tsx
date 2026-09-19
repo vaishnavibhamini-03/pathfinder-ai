@@ -34,8 +34,8 @@ export function FormError({ id, message }: { id?: string | undefined; message?: 
 
 type FieldProps = Omit<ComponentProps<"input">, "id"> & {
   labelKey: TranslationKey;
-  error?: string | null;
-  hint?: string;
+  error?: string | null | undefined;
+  hint?: string | undefined;
 };
 
 export function AuthInput({ labelKey, error, hint, className, ...props }: FieldProps) {
@@ -98,7 +98,7 @@ export function OTPInput({
 }: {
   value: string;
   onChange: (value: string) => void;
-  error?: string | null;
+  error?: string | null | undefined;
 }) {
   const id = useId();
   const errorId = `${id}-error`;
