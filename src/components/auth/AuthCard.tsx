@@ -12,9 +12,9 @@ export function AuthCard({
   footer,
 }: {
   title: string;
-  subtitle?: string;
+  subtitle?: string | undefined;
   children: ReactNode;
-  footer?: ReactNode;
+  footer?: ReactNode | undefined;
 }) {
   const { t } = useLanguage();
 
