@@ -19,7 +19,7 @@ export function BilingualLabel({ htmlFor, labelKey }: { htmlFor: string; labelKe
   );
 }
 
-export function FormError({ id, message }: { id?: string; message?: string | null }) {
+export function FormError({ id, message }: { id?: string | undefined; message?: string | null | undefined }) {
   return (
     <p id={id} aria-live="polite" className="min-h-5 text-[13px] text-destructive">
       {message ? (
