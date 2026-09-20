@@ -5,9 +5,13 @@ import { useLanguage } from "@/context/LanguageContext";
 import { LanguageSelector } from "./LanguageSelector";
 import { navLinks } from "./Navbar";
 import { ButtonLink } from "./Button";
+import { useAuth } from "@/context/AuthContext";
+import { useNavigate } from "@tanstack/react-router";
 
 export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { t } = useLanguage();
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
 
   useEffect(() => {
     if (!open) return;
@@ -64,12 +68,34 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
         </nav>
 
         <div className="mt-6 grid gap-3">
-          <ButtonLink to="/login" variant="secondary" size="lg" onClick={onClose}>
-            {t("nav.login")}
-          </ButtonLink>
-          <ButtonLink to="/register" variant="accent" size="lg" onClick={onClose}>
-            {t("nav.register")}
-          </ButtonLink>
+          {user ? (
+            <>
+              <ButtonLink to="/dashboard" variant="secondary" size="lg" onClick={onClose}>
+                {t("nav.dashboard")}
+              </ButtonLink>
+              <ButtonLink
+                to="/"
+                variant="accent"
+                size="lg"
+                onClick={async () => {
+                  onClose();
+                  await navigate({ to: "/" });
+                  await logout();
+                }}
+              >
+                {t("auth.logout")}
+              </ButtonLink>
+            </>
+          ) : (
+            <>
+              <ButtonLink to="/login" variant="secondary" size="lg" onClick={onClose}>
+                {t("nav.login")}
+              </ButtonLink>
+              <ButtonLink to="/register" variant="accent" size="lg" onClick={onClose}>
+                {t("nav.register")}
+              </ButtonLink>
+            </>
+          )}
         </div>
       </div>
     </div>

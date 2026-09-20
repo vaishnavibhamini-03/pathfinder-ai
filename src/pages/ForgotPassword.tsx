@@ -90,9 +90,11 @@ export function ForgotPasswordPage() {
       title={titles[step]}
       subtitle={step === "identifier" ? t("auth.forgot.subtitle") : step === "otp" ? t("auth.otp.help") : undefined}
       footer={
+        step === "done" ? null : (
         <Link to="/login" className="font-medium text-foreground underline underline-offset-4">
           {t("auth.reset.backToLogin")}
         </Link>
+        )
       }
     >
       {step === "identifier" ? (

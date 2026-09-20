@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { Menu } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { LanguageSelector } from "./LanguageSelector";
@@ -7,6 +7,7 @@ import { ThemeToggle } from "./ThemeToggle";
 import { MobileMenu } from "./MobileMenu";
 import { ButtonLink } from "./Button";
 import { Wordmark } from "./Wordmark";
+import { useAuth } from "@/context/AuthContext";
 
 export const navLinks = [
   { to: "/", key: "nav.home" },
@@ -18,6 +19,8 @@ export const navLinks = [
 
 export function Navbar() {
   const { t } = useLanguage();
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
@@ -42,15 +45,38 @@ export function Navbar() {
           <div className="flex items-center gap-2 sm:gap-3">
             <LanguageSelector className="hidden sm:inline-flex" />
             <ThemeToggle />
-            <Link
-              to="/login"
-              className="hidden min-h-10 items-center rounded-full px-3 text-[14px] font-medium text-foreground hover:bg-muted sm:inline-flex"
-            >
-              {t("nav.login")}
-            </Link>
-            <ButtonLink to="/register" variant="accent" className="hidden sm:inline-flex">
-              {t("nav.register")}
-            </ButtonLink>
+            {user ? (
+              <>
+                <Link
+                  to="/dashboard"
+                  className="hidden min-h-10 items-center rounded-full px-3 text-[14px] font-medium text-foreground hover:bg-muted sm:inline-flex"
+                >
+                  {t("nav.dashboard")}
+                </Link>
+                <button
+                  type="button"
+                  onClick={async () => {
+                    await navigate({ to: "/" });
+                    await logout();
+                  }}
+                  className="hidden min-h-10 items-center rounded-full bg-card px-4 text-[14px] font-medium text-foreground ring-1 ring-input sm:inline-flex"
+                >
+                  {t("auth.logout")}
+                </button>
+              </>
+            ) : (
+              <>
+                <Link
+                  to="/login"
+                  className="hidden min-h-10 items-center rounded-full px-3 text-[14px] font-medium text-foreground hover:bg-muted sm:inline-flex"
+                >
+                  {t("nav.login")}
+                </Link>
+                <ButtonLink to="/register" variant="accent" className="hidden sm:inline-flex">
+                  {t("nav.register")}
+                </ButtonLink>
+              </>
+            )}
             <button
               type="button"
               onClick={() => setMenuOpen(true)}

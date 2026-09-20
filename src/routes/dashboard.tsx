@@ -1,14 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { PlaceholderPage } from "@/pages/Placeholder";
+import { DashboardPage } from "@/pages/Dashboard";
 
 export const Route = createFileRoute("/dashboard")({
+  ssr: false,
   head: () => ({
     meta: [
       { title: "Dashboard — LIFEPath AI" },
-      { name: "description", content: "Your LIFEPath AI dashboard. This area is coming soon." },
+      { name: "description", content: "Your LIFEPath AI dashboard: profile, skill assessment and learning path." },
       { property: "og:title", content: "Dashboard — LIFEPath AI" },
-      { property: "og:description", content: "Your LIFEPath AI dashboard. This area is coming soon." },
+      { property: "og:description", content: "Your LIFEPath AI dashboard: profile, skill assessment and learning path." },
     ],
   }),
-  component: () => <PlaceholderPage titleKey="placeholder.dashboard" />,
+  component: DashboardPage,
 });
