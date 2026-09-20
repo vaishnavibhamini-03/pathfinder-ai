@@ -79,8 +79,8 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
                 size="lg"
                 onClick={async () => {
                   onClose();
+                  await navigate({ to: "/" });
                   await logout();
-                  void navigate({ to: "/" });
                 }}
               >
                 {t("auth.logout")}

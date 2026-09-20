@@ -45,8 +45,8 @@ export function DashboardPage() {
             variant="secondary"
             className="mt-6"
             onClick={async () => {
+              await navigate({ to: "/" });
               await logout();
-              void navigate({ to: "/" });
             }}
           >
             <LogOut className="size-4" aria-hidden="true" />

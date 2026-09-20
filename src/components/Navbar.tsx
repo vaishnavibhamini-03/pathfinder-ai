@@ -56,8 +56,8 @@ export function Navbar() {
                 <button
                   type="button"
                   onClick={async () => {
+                    await navigate({ to: "/" });
                     await logout();
-                    void navigate({ to: "/" });
                   }}
                   className="hidden min-h-10 items-center rounded-full bg-card px-4 text-[14px] font-medium text-foreground ring-1 ring-input sm:inline-flex"
                 >
