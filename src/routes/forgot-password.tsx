@@ -1,14 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { PlaceholderPage } from "@/pages/Placeholder";
+import { ForgotPasswordPage } from "@/pages/ForgotPassword";
 
 export const Route = createFileRoute("/forgot-password")({
+  ssr: false,
   head: () => ({
     meta: [
       { title: "Reset Password — LIFEPath AI" },
-      { name: "description", content: "Reset your LIFEPath AI password. This area is coming soon." },
+      { name: "description", content: "Reset your LIFEPath AI password using your mobile number or email address." },
       { property: "og:title", content: "Reset Password — LIFEPath AI" },
-      { property: "og:description", content: "Reset your LIFEPath AI password. This area is coming soon." },
+      { property: "og:description", content: "Reset your LIFEPath AI password using your mobile number or email address." },
     ],
   }),
-  component: () => <PlaceholderPage titleKey="placeholder.forgot" />,
+  component: ForgotPasswordPage,
 });

@@ -1,14 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { PlaceholderPage } from "@/pages/Placeholder";
+import { RegisterPage } from "@/pages/Register";
 
 export const Route = createFileRoute("/register")({
+  ssr: false,
   head: () => ({
     meta: [
-      { title: "Register — LIFEPath AI" },
-      { name: "description", content: "Create a LIFEPath AI account. This area is coming soon." },
-      { property: "og:title", content: "Register — LIFEPath AI" },
-      { property: "og:description", content: "Create a LIFEPath AI account. This area is coming soon." },
+      { title: "Create Account — LIFEPath AI" },
+      { name: "description", content: "Create your LIFEPath AI account and start your skill and livelihood journey." },
+      { property: "og:title", content: "Create Account — LIFEPath AI" },
+      { property: "og:description", content: "Create your LIFEPath AI account and start your skill and livelihood journey." },
     ],
   }),
-  component: () => <PlaceholderPage titleKey="placeholder.register" />,
+  component: RegisterPage,
 });
