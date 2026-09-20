@@ -11,6 +11,7 @@ export const te: Record<keyof typeof en, string> = {
   "nav.contact": "సంప్రదించండి",
   "nav.login": "లాగిన్",
   "nav.register": "నమోదు",
+  "nav.dashboard": "డాష్‌బోర్డ్",
   "nav.openMenu": "మెనూ తెరవండి",
   "nav.closeMenu": "మెనూ మూసివేయండి",
   "nav.primaryLabel": "ప్రధాన నావిగేషన్",

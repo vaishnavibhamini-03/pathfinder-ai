@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { Menu } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { LanguageSelector } from "./LanguageSelector";
@@ -20,6 +20,7 @@ export const navLinks = [
 export function Navbar() {
   const { t } = useLanguage();
   const { user, logout } = useAuth();
+  const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
@@ -50,11 +51,14 @@ export function Navbar() {
                   to="/dashboard"
                   className="hidden min-h-10 items-center rounded-full px-3 text-[14px] font-medium text-foreground hover:bg-muted sm:inline-flex"
                 >
-                  {t("dashboard.title")}
+                  {t("nav.dashboard")}
                 </Link>
                 <button
                   type="button"
-                  onClick={() => void logout()}
+                  onClick={async () => {
+                    await logout();
+                    void navigate({ to: "/" });
+                  }}
                   className="hidden min-h-10 items-center rounded-full bg-card px-4 text-[14px] font-medium text-foreground ring-1 ring-input sm:inline-flex"
                 >
                   {t("auth.logout")}

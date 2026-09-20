@@ -9,6 +9,7 @@ export const en = {
   "nav.contact": "Contact",
   "nav.login": "Login",
   "nav.register": "Register",
+  "nav.dashboard": "Dashboard",
   "nav.openMenu": "Open menu",
   "nav.closeMenu": "Close menu",
   "nav.primaryLabel": "Primary",
