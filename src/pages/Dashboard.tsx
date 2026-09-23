@@ -1,73 +1,60 @@
-import { useEffect } from "react";
-import { useNavigate } from "@tanstack/react-router";
-import { User, ClipboardList, Sparkles, Target, Route as RouteIcon, LogOut } from "lucide-react";
-import { PageLayout } from "@/components/PageLayout";
+import { useEffect, useState } from "react";
+import { BookOpen, ClipboardList, Clock3, Languages, Route as RouteIcon, Sparkles, Target, User } from "lucide-react";
+import { ButtonLink } from "@/components/Button";
 import { Card } from "@/components/Card";
-import { Button } from "@/components/Button";
-import { useLanguage } from "@/context/LanguageContext";
 import { useAuth } from "@/context/AuthContext";
+import { useLanguage } from "@/context/LanguageContext";
+import { getAssessment, type AssessmentState } from "@/services/assessmentService";
+import { getProfile, type StudentProfile } from "@/services/profileService";
 import type { TranslationKey } from "@/translations";
 
-const cards: { icon: typeof User; title: TranslationKey; text: TranslationKey }[] = [
-  { icon: User, title: "dashboard.profile.title", text: "dashboard.profile.text" },
-  { icon: ClipboardList, title: "dashboard.assessment.title", text: "dashboard.assessment.text" },
-  { icon: Sparkles, title: "dashboard.recommendations.title", text: "dashboard.recommendations.text" },
-  { icon: Target, title: "dashboard.gaps.title", text: "dashboard.gaps.text" },
-  { icon: RouteIcon, title: "dashboard.path.title", text: "dashboard.path.text" },
+const featureCards: { icon: typeof User; title: TranslationKey; text: TranslationKey; action: TranslationKey; to: "/profile" | "/assessment" | "/recommendations" | "/skill-gaps" | "/learning-path" }[] = [
+  { icon: User, title: "dashboard.profile.title", text: "dashboard.profile.text", action: "dashboard.profile.action", to: "/profile" },
+  { icon: ClipboardList, title: "dashboard.assessment.title", text: "dashboard.assessment.text", action: "dashboard.assessment.action", to: "/assessment" },
+  { icon: Sparkles, title: "dashboard.recommendations.title", text: "dashboard.recommendations.text", action: "dashboard.recommendations.action", to: "/recommendations" },
+  { icon: Target, title: "dashboard.gaps.title", text: "dashboard.gaps.text", action: "dashboard.gaps.action", to: "/skill-gaps" },
+  { icon: RouteIcon, title: "dashboard.path.title", text: "dashboard.path.text", action: "dashboard.path.action", to: "/learning-path" },
 ];
 
 export function DashboardPage() {
-  const { t } = useLanguage();
-  const { user, ready, logout } = useAuth();
-  const navigate = useNavigate();
+  const { t, language } = useLanguage();
+  const { user } = useAuth();
+  const [profile, setProfile] = useState<StudentProfile | null>(null);
+  const [assessment, setAssessment] = useState<AssessmentState | null>(null);
 
   useEffect(() => {
-    if (ready && !user) void navigate({ to: "/login", replace: true });
-  }, [ready, user, navigate]);
+    if (!user) return;
+    setProfile(getProfile(user, language));
+    setAssessment(getAssessment(user.id));
+  }, [user, language]);
 
-  if (!ready || !user) return null;
+  if (!user) return null;
+  const missing = t("common.notProvided");
+  const summary = [
+    [t("profile.fullName"), profile?.full_name || user.full_name],
+    [t("profile.preferredLanguage"), profile?.preferred_language === "te" ? "తెలుగు" : "English"],
+    [t("profile.education"), profile?.highest_education || missing],
+    [t("profile.skills"), profile?.existing_skills || missing],
+    [t("profile.interests"), profile?.areas_of_interest || missing],
+    [t("profile.experience"), profile?.work_experience || missing],
+    [t("profile.employmentPreference"), profile?.employment_preference ? t(`profile.employment.${profile.employment_preference}`) : missing],
+  ];
 
   return (
-    <PageLayout>
-      <section className="relative overflow-hidden border-b border-border">
-        <div className="pointer-events-none absolute -left-24 -top-24 size-80 rounded-full bg-primary/10 blur-3xl" />
-        <div className="relative mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
-          <p className="text-[15px] font-medium text-accent">
-            {t("dashboard.welcomeUser")}, {user.full_name}
-          </p>
-          <h1 className="mt-2 text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
-            {t("dashboard.title")}
-          </h1>
-          <p className="mt-3 max-w-[60ch] text-pretty text-base text-muted-foreground sm:text-lg">
-            {t("dashboard.subtitle")}
-          </p>
-          <Button
-            variant="secondary"
-            className="mt-6"
-            onClick={async () => {
-              await navigate({ to: "/" });
-              await logout();
-            }}
-          >
-            <LogOut className="size-4" aria-hidden="true" />
-            {t("auth.logout")}
-          </Button>
-        </div>
+    <div className="mx-auto max-w-7xl px-4 py-7 sm:px-7 sm:py-10 lg:px-10">
+      <section className="flex flex-col gap-6 border-b border-border pb-8 sm:flex-row sm:items-end sm:justify-between">
+        <div><p className="text-sm font-semibold text-accent">{t("dashboard.welcomeUser")}, {user.full_name}</p><h1 className="mt-2 text-3xl font-semibold sm:text-4xl">{t("dashboard.title")}</h1><p className="mt-3 max-w-2xl text-muted-foreground">{t("dashboard.subtitle")}</p></div>
+        <ButtonLink to="/assessment" size="lg"><ClipboardList className="size-5" aria-hidden="true" />{assessment?.completed ? t("dashboard.viewAssessment") : t("dashboard.startAssessment")}</ButtonLink>
       </section>
 
-      <section className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-16">
-        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {cards.map(({ icon: Icon, title, text }) => (
-            <Card key={title} as="li" className="grid gap-3">
-              <span className="grid size-10 place-items-center rounded-xl bg-primary/10 text-primary">
-                <Icon className="size-5" aria-hidden="true" />
-              </span>
-              <h2 className="text-lg font-semibold">{t(title)}</h2>
-              <p className="text-[15px] leading-relaxed text-muted-foreground">{t(text)}</p>
-            </Card>
-          ))}
-        </ul>
-      </section>
-    </PageLayout>
+      <div className="mt-8 grid gap-6 xl:grid-cols-[1.25fr_0.75fr]">
+        <Card className="rounded-lg p-5 sm:p-6"><div className="flex items-center justify-between gap-4"><div><p className="text-sm font-medium text-accent">{t("dashboard.profileSummary")}</p><h2 className="mt-1 text-xl font-semibold">{t("dashboard.profile.title")}</h2></div><ButtonLink to="/profile" variant="secondary">{t("profile.edit")}</ButtonLink></div><dl className="mt-6 grid gap-x-6 gap-y-4 sm:grid-cols-2">{summary.map(([label, value]) => <div key={label} className="border-t border-border pt-3"><dt className="text-xs font-medium text-muted-foreground">{label}</dt><dd className="mt-1 text-sm font-medium">{value}</dd></div>)}</dl></Card>
+        <Card className="rounded-lg p-5 sm:p-6"><span className="grid size-11 place-items-center rounded-lg bg-primary/10 text-primary"><ClipboardList className="size-5" aria-hidden="true" /></span><h2 className="mt-5 text-xl font-semibold">{t("dashboard.assessment.title")}</h2><p className="mt-2 inline-flex rounded-full bg-muted px-3 py-1 text-sm font-medium">{assessment?.completed ? t("assessment.status.completed") : t("assessment.status.notStarted")}</p><p className="mt-4 text-sm leading-relaxed text-muted-foreground">{assessment?.completed ? t("assessment.complete.recorded") : t("dashboard.assessmentStatusText")}</p><ButtonLink to="/assessment" className="mt-5">{assessment?.completed ? t("assessment.view") : t("dashboard.assessment.action")}</ButtonLink></Card>
+      </div>
+
+      <section className="mt-10"><h2 className="text-2xl font-semibold">{t("dashboard.explore")}</h2><ul className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">{featureCards.map(({ icon: Icon, title, text, action, to }) => <Card key={to} as="li" className="flex min-h-64 flex-col rounded-lg p-5"><span className="grid size-11 place-items-center rounded-lg bg-primary/10 text-primary"><Icon className="size-5" aria-hidden="true" /></span><h3 className="mt-5 text-lg font-semibold">{t(title)}</h3><p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{t(text)}</p><ButtonLink to={to} variant="secondary" className="mt-5 w-full">{t(action)}</ButtonLink></Card>)}</ul></section>
+
+      <section className="mt-10"><Card className="rounded-lg p-5 sm:p-6"><div className="flex items-start gap-4"><span className="grid size-11 shrink-0 place-items-center rounded-lg bg-accent/15 text-accent"><Clock3 className="size-5" aria-hidden="true" /></span><div><h2 className="text-xl font-semibold">{t("dashboard.history.title")}</h2><p className="mt-2 text-sm text-muted-foreground">{assessment?.completed ? t("dashboard.history.saved") : t("dashboard.history.empty")}</p></div></div></Card></section>
+    </div>
   );
 }
