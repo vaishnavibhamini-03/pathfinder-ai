@@ -37,7 +37,7 @@ export function DashboardPage() {
     [t("profile.skills"), profile?.existing_skills || missing],
     [t("profile.interests"), profile?.areas_of_interest || missing],
     [t("profile.experience"), profile?.work_experience || missing],
-    [t("profile.employmentPreference"), profile?.employment_preference ? t(`profile.employment.${profile.employment_preference}`) : missing],
+    [t("profile.employmentPreference"), profile?.employment_preference ? t(`profile.employment.${profile.employment_preference}` as TranslationKey) : missing],
   ];
 
   return (
