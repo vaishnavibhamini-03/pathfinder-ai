@@ -74,7 +74,7 @@ export function AssessmentPage() {
   async function answer(value: string) {
     const text = value.trim();
     if (!text || !state || state.completed) return;
-    await sendAssessmentResponse({ question: current + 1, value: text });
+    await sendAssessmentResponse({ id: "local", answers: state.answers }, { question: current + 1, value: text });
     const answers = [...state.answers, { question: current + 1, value: text }];
     const completed = answers.length >= TOTAL;
     const next: AssessmentState = { currentQuestion: completed ? current : current + 1, answers, completed, updatedAt: new Date().toISOString() };
