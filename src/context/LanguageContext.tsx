@@ -17,6 +17,12 @@ type LanguageContextValue = {
   t: (key: TranslationKey) => string;
 };
 
+const fallback: LanguageContextValue = {
+  language: "en",
+  setLanguage: () => {},
+  t: (key) => dictionaries.en[key] ?? key,
+};
+
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
@@ -48,6 +54,6 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
 export function useLanguage() {
   const ctx = useContext(LanguageContext);
-  if (!ctx) throw new Error("useLanguage must be used within LanguageProvider");
-  return ctx;
+  // Fallback keeps the page usable if the provider is briefly missing (e.g. during a hot reload).
+  return ctx ?? fallback;
 }

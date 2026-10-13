@@ -74,7 +74,7 @@ export function AssessmentPage() {
   async function answer(value: string) {
     const text = value.trim();
     if (!text || !state || state.completed) return;
-    await sendAssessmentResponse({ question: current + 1, value: text });
+    await sendAssessmentResponse({ id: "local", answers: state.answers }, { question: current + 1, value: text });
     const answers = [...state.answers, { question: current + 1, value: text }];
     const completed = answers.length >= TOTAL;
     const next: AssessmentState = { currentQuestion: completed ? current : current + 1, answers, completed, updatedAt: new Date().toISOString() };
@@ -141,12 +141,12 @@ export function AssessmentPage() {
         {resumed ? <p className="mb-4 rounded-lg bg-accent/15 px-3 py-2 text-sm">{t("assessment.resumed")}</p> : null}
         <ol className="grid gap-4" aria-live="polite">
           <AssistantBubble label={t("assessment.assistant")}>{t("assessment.greeting")}</AssistantBubble>
-          <AssistantBubble label={t("assessment.assistant")}>{`${t("assessment.begin")} ${t(QUESTIONS[0].key)}`}</AssistantBubble>
+          <AssistantBubble label={t("assessment.assistant")}>{`${t("assessment.begin")} ${t(QUESTIONS[0]!.key)}`}</AssistantBubble>
           {state.answers.map((a, i) => (
             <li key={i} className="contents">
               <ol className="grid gap-4">
                 <UserBubble label={t("assessment.you")}>{a.value}</UserBubble>
-                {i + 1 < TOTAL ? <AssistantBubble label={t("assessment.assistant")}>{t(QUESTIONS[i + 1].key)}</AssistantBubble> : null}
+                {i + 1 < TOTAL ? <AssistantBubble label={t("assessment.assistant")}>{t(QUESTIONS[i + 1]!.key)}</AssistantBubble> : null}
               </ol>
             </li>
           ))}
