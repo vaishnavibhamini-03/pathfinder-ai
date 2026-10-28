@@ -1,10 +1,34 @@
+<<<<<<< Updated upstream
 import type { StructuredAssessmentProfile, AdaptiveMessage } from "./adaptiveAssessmentService";
 import { createEmptyStructuredProfile } from "./adaptiveAssessmentService";
 import { trackAnalyticsEvent } from "./adminService";
+=======
+export type MultilingualText = {
+  en: string;
+  te: string;
+};
+
+export type AssessmentQuestion = {
+  questionId: string;
+  text: MultilingualText;
+};
+
+export const MOCK_QUESTIONS: AssessmentQuestion[] = [
+  { questionId: 'q1', text: { en: 'Welcome! Are you currently studying, working, or looking for opportunities?', te: 'స్వాగతం! మీరు ప్రస్తుతం చదువుతున్నారా, పనిచేస్తున్నారా లేదా అవకాశాల కోసం వెతుకుతున్నారా?' } },
+  { questionId: 'q2', text: { en: 'What is your highest level of education?', te: 'మీ అత్యున్నత విద్యార్హత ఏమిటి?' } },
+  { questionId: 'q3', text: { en: 'Do you have any specific technical or vocational skills?', te: 'మీకు ఏదైనా నిర్దిష్ట సాంకేతిక లేదా వృత్తిపరమైన నైపుణ్యాలు ఉన్నాయా?' } },
+  { questionId: 'q4', text: { en: 'What kind of work or industry interests you the most?', te: 'ఎటువంటి పని లేదా పరిశ్రమపై మీకు ఎక్కువ ఆసక్తి ఉంది?' } },
+  { questionId: 'q5', text: { en: 'Are you looking for wage employment, or do you want to start your own business?', te: 'మీరు వేతన ఉపాధి కోసం చూస్తున్నారా లేదా మీ స్వంత వ్యాపారాన్ని ప్రారంభించాలనుకుంటున్నారా?' } },
+  { questionId: 'q6', text: { en: 'Have you participated in any traditional family occupation?', te: 'మీరు ఏదైనా సాంప్రదాయ కుటుంబ వృత్తిలో పాల్గొన్నారా?' } },
+  { questionId: 'q7', text: { en: 'Are you open to relocating for training or job opportunities?', te: 'శిక్షణ లేదా ఉద్యోగ అవకాశాల కోసం మీరు వేరే ప్రదేశానికి వెళ్ళడానికి సిద్ధంగా ఉన్నారా?' } },
+  { questionId: 'q8', text: { en: 'Thank you. Is there anything else you would like to add before we generate your recommendations?', te: 'ధన్యవాదాలు. మేము మీ సిఫార్సులను రూపొందించే ముందు మీరు ఇంకేమైనా చెప్పాలనుకుంటున్నారా?' } }
+];
+>>>>>>> Stashed changes
 
 export type AssessmentAnswer = { question: number; value: string };
 
 export type AssessmentState = {
+  session_id?: string;
   currentQuestion: number;
   answers: AssessmentAnswer[];
   completed: boolean;
@@ -19,18 +43,17 @@ export type AssessmentState = {
 };
 
 export type ExtractedProfileDraft = {
-  education: string;
-  skills: string[];
-  experience: string;
-  traditionalOccupation: string;
-  currentLivelihood: string;
-  interests: string[];
-  employmentPreference: string;
-  localOpportunities: string;
-  mobilityConsiderations: string;
+  education_level?: string;
+  qualification?: string;
+  skills?: string[];
+  experience?: string;
+  current_livelihood?: string;
+  interests?: string[];
+  employment_preference?: string;
+  location_context?: string;
 };
 
-const STORAGE_PREFIX = "lifepath-assessment-";
+const API_URL = (import.meta.env as Record<string, string>)['VITE_API_URL'] || 'http://127.0.0.1:8000';
 
 export function emptyAssessment(): AssessmentState {
   return {
@@ -47,6 +70,7 @@ export function emptyAssessment(): AssessmentState {
   };
 }
 
+<<<<<<< Updated upstream
 export function getAssessment(userId: string): AssessmentState {
   if (typeof window === "undefined") return emptyAssessment();
   try {
@@ -89,10 +113,32 @@ export function saveAssessment(userId: string, state: AssessmentState): boolean 
   } catch {
     return false;
   }
+=======
+export async function getAssessment(userId: string): Promise<AssessmentState> {
+  // We can fetch an active assessment if needed, returning empty for now
+  return emptyAssessment(); 
 }
 
-export function restartAssessment(userId: string): AssessmentState {
-  const next = emptyAssessment();
-  if (typeof window !== "undefined") window.localStorage.removeItem(`${STORAGE_PREFIX}${userId}`);
-  return next;
+export async function startAssessment(userId: string): Promise<string> {
+  const res = await fetch(`${API_URL}/api/assessment/start`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ user_id: userId })
+  });
+  if (!res.ok) throw new Error("Could not start assessment");
+  const data = await res.json();
+  return data.session_id;
+>>>>>>> Stashed changes
+}
+
+export async function submitResponse(sessionId: string, questionId: string, response: string, language: string): Promise<void> {
+  await fetch(`${API_URL}/api/assessment/${sessionId}/response`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ question_id: questionId, response, language })
+  });
+}
+
+export async function completeAssessment(sessionId: string): Promise<void> {
+  await fetch(`${API_URL}/api/assessment/${sessionId}/complete`, { method: 'POST' });
 }

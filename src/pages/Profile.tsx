@@ -15,6 +15,7 @@ import { extractSkillsFromAssessment } from "@/services/skillNormalizationServic
 import { SkillMappingReview } from "@/components/skills/SkillMappingReview";
 import type { MappedSkillRecord } from "@/types/skills";
 import type { TranslationKey } from "@/translations";
+import { StudentLayout } from "@/components/student/StudentLayout";
 
 const inputClass =
   "min-h-12 w-full rounded-lg bg-background px-4 py-3 text-[15px] ring-1 ring-input placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary";
@@ -77,6 +78,7 @@ export function ProfilePage() {
   const [notice, setNotice] = useState<"success" | "error" | null>(null);
   const [nameError, setNameError] = useState(false);
 
+<<<<<<< Updated upstream
   useEffect(() => {
     if (!user) return;
     setProfile(getProfile(user, language));
@@ -253,4 +255,25 @@ export function ProfilePage() {
       </form>
     </div>
   );
+=======
+  useEffect(() => { 
+    if (user) {
+      getProfile(user, language).then(setProfile).catch(e => console.error(e));
+    }
+  }, [user]);
+  if (!user || !profile) return null;
+
+  function update<K extends keyof StudentProfile>(key: K, value: StudentProfile[K]) { setProfile((current) => current ? { ...current, [key]: value } : current); setNotice(null); }
+  async function submit(event: FormEvent) { 
+    event.preventDefault(); 
+    const invalid = profile.full_name.trim().length < 2; 
+    setNameError(invalid); 
+    if (invalid) return; 
+    const ok = await saveProfile(user.id, { ...profile, full_name: profile.full_name.trim() }); 
+    setNotice(ok ? "success" : "error"); 
+    if (ok) setLanguage(profile.preferred_language); 
+  }
+
+  return <StudentLayout><div className="mx-auto max-w-5xl px-4 py-7 sm:px-7 sm:py-10 lg:px-10"><header><p className="text-sm font-semibold text-accent">{t("profile.eyebrow")}</p><h1 className="mt-2 text-3xl font-semibold sm:text-4xl">{t("profile.title")}</h1><p className="mt-3 max-w-2xl text-muted-foreground">{t("profile.subtitle")}</p></header><form onSubmit={submit} className="mt-8 grid gap-6">{sections.map(({ title, icon: Icon, fields }) => <Card key={title} as="section" className="rounded-lg p-5 sm:p-6"><div className="flex items-center gap-3"><span className="grid size-10 place-items-center rounded-lg bg-primary/10 text-primary"><Icon className="size-5" aria-hidden="true" /></span><h2 className="text-xl font-semibold">{t(title)}</h2></div><div className="mt-6 grid gap-5 sm:grid-cols-2">{fields.map((field) => <label key={field.key} className={field.multiline ? "grid gap-2 sm:col-span-2" : "grid gap-2"}><span className="text-sm font-medium">{t(field.label)}</span>{field.key === "preferred_language" ? <select className={inputClass} value={profile.preferred_language} onChange={(e) => update("preferred_language", e.target.value as "en" | "te")}><option value="en">English</option><option value="te">తెలుగు</option></select> : field.multiline ? <textarea rows={3} className={inputClass} value={String(profile[field.key])} onChange={(e) => update(field.key, e.target.value)} placeholder={t("common.notProvided")} /> : <input className={inputClass} value={String(profile[field.key])} onChange={(e) => update(field.key, e.target.value)} readOnly={field.readOnly} aria-invalid={field.key === "full_name" && nameError} />}{field.key === "full_name" && nameError ? <span className="text-sm text-destructive">{t("err.name.required")}</span> : null}</label>)}</div></Card>)}<Card as="section" className="rounded-lg p-5 sm:p-6"><h2 className="text-xl font-semibold">{t("profile.employmentPreference")}</h2><div className="mt-4 grid gap-3 sm:grid-cols-2">{(["wage", "self", "both", "undecided"] as const).map((option) => <label key={option} className="flex min-h-12 items-center gap-3 rounded-lg bg-background px-4 ring-1 ring-input"><input type="radio" name="employment" value={option} checked={profile.employment_preference === option} onChange={() => update("employment_preference", option)} className="size-4 accent-primary" /><span>{t(`profile.employment.${option}`)}</span></label>)}</div></Card><div className="sticky bottom-4 z-10 flex flex-col gap-3 rounded-lg bg-card p-4 shadow-lg ring-1 ring-border sm:flex-row sm:items-center sm:justify-between"><div aria-live="polite" className="text-sm">{notice === "success" ? <span className="inline-flex items-center gap-2 text-primary"><CheckCircle2 className="size-4" aria-hidden="true" />{t("profile.saved")}</span> : notice === "error" ? <span className="text-destructive">{t("profile.saveError")}</span> : null}</div><Button type="submit" size="lg">{t("profile.save")}</Button></div></form></div></StudentLayout>;
+>>>>>>> Stashed changes
 }

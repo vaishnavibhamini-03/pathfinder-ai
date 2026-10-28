@@ -9,7 +9,7 @@ import {
 } from "react";
 import { dictionaries, type Language, type TranslationKey } from "@/translations";
 
-const STORAGE_KEY = "lifepath-language";
+const STORAGE_KEY = "lifepath_language";
 
 type LanguageContextValue = {
   language: Language;

@@ -5,7 +5,6 @@ export type EmploymentPreference = "wage" | "self" | "both" | "undecided" | "";
 
 export type StudentProfile = {
   full_name: string;
-  identifier: string;
   preferred_language: Language;
   highest_education: string;
   qualification: string;
@@ -19,14 +18,16 @@ export type StudentProfile = {
   areas_of_interest: string;
   career_interests: string;
   employment_preference: EmploymentPreference;
+  assessment_status?: string;
+  skills?: string[];
+  interests?: string[];
 };
 
-const STORAGE_PREFIX = "lifepath-profile-";
+const API_URL = (import.meta.env as Record<string, string>)['VITE_API_URL'] || 'http://127.0.0.1:8000';
 
 export function createProfile(user: AuthUser, language: Language): StudentProfile {
   return {
     full_name: user.full_name,
-    identifier: user.identifier,
     preferred_language: language,
     highest_education: "",
     qualification: "",
@@ -40,25 +41,36 @@ export function createProfile(user: AuthUser, language: Language): StudentProfil
     areas_of_interest: "",
     career_interests: "",
     employment_preference: "",
+    skills: [],
+    interests: []
   };
 }
 
-export function getProfile(user: AuthUser, language: Language): StudentProfile {
-  if (typeof window === "undefined") return createProfile(user, language);
+export async function getProfile(user: AuthUser, language: Language): Promise<StudentProfile> {
   try {
-    const stored = window.localStorage.getItem(`${STORAGE_PREFIX}${user.id}`);
-    return stored ? { ...createProfile(user, language), ...(JSON.parse(stored) as Partial<StudentProfile>) } : createProfile(user, language);
-  } catch {
+    const res = await fetch(`${API_URL}/api/profile/${user.id}`);
+    if (!res.ok) {
+      if (res.status === 404) return createProfile(user, language);
+      throw new Error('Failed to fetch');
+    }
+    const data = await res.json();
+    return { ...createProfile(user, language), ...data };
+  } catch (err) {
+    console.error(err);
     return createProfile(user, language);
   }
 }
 
-export function saveProfile(userId: string, profile: StudentProfile): boolean {
-  if (typeof window === "undefined") return false;
+export async function saveProfile(userId: string, profile: StudentProfile): Promise<boolean> {
   try {
-    window.localStorage.setItem(`${STORAGE_PREFIX}${userId}`, JSON.stringify(profile));
-    return true;
-  } catch {
+    const res = await fetch(`${API_URL}/api/profile/${userId}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(profile)
+    });
+    return res.ok;
+  } catch (err) {
+    console.error(err);
     return false;
   }
 }

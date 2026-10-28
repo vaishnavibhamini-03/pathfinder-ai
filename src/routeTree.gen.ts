@@ -16,8 +16,12 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FeaturesRouteImport } from './routes/features'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as HowItWorksRouteImport } from './routes/how-it-works'
+import { Route as LearningPathRouteImport } from './routes/learning-path'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as RecommendationsRouteImport } from './routes/recommendations'
 import { Route as RegisterRouteImport } from './routes/register'
+<<<<<<< Updated upstream
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedAssessmentRouteImport } from './routes/_authenticated/assessment'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
@@ -26,6 +30,9 @@ import { Route as AuthenticatedOpportunitiesRouteImport } from './routes/_authen
 import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
 import { Route as AuthenticatedRecommendationsRouteImport } from './routes/_authenticated/recommendations'
 import { Route as AuthenticatedSkillGapsRouteImport } from './routes/_authenticated/skill-gaps'
+=======
+import { Route as SkillGapsRouteImport } from './routes/skill-gaps'
+>>>>>>> Stashed changes
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -61,9 +68,24 @@ const HowItWorksRoute = HowItWorksRouteImport.update({
   path: '/how-it-works',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LearningPathRoute = LearningPathRouteImport.update({
+  id: '/learning-path',
+  path: '/learning-path',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfileRoute = ProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RecommendationsRoute = RecommendationsRouteImport.update({
+  id: '/recommendations',
+  path: '/recommendations',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RegisterRoute = RegisterRouteImport.update({
@@ -71,6 +93,7 @@ const RegisterRoute = RegisterRouteImport.update({
   path: '/register',
   getParentRoute: () => rootRouteImport,
 } as any)
+<<<<<<< Updated upstream
 const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   id: '/admin',
   path: '/admin',
@@ -113,6 +136,12 @@ const AuthenticatedSkillGapsRoute = AuthenticatedSkillGapsRouteImport.update({
   id: '/skill-gaps',
   path: '/skill-gaps',
   getParentRoute: () => AuthenticatedRouteRoute,
+=======
+const SkillGapsRoute = SkillGapsRouteImport.update({
+  id: '/skill-gaps',
+  path: '/skill-gaps',
+  getParentRoute: () => rootRouteImport,
+>>>>>>> Stashed changes
 } as any)
 
 export interface FileRoutesByFullPath {
@@ -122,8 +151,12 @@ export interface FileRoutesByFullPath {
   '/features': typeof FeaturesRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/how-it-works': typeof HowItWorksRoute
+  '/learning-path': typeof LearningPathRoute
   '/login': typeof LoginRoute
+  '/profile': typeof ProfileRoute
+  '/recommendations': typeof RecommendationsRoute
   '/register': typeof RegisterRoute
+<<<<<<< Updated upstream
   '/admin': typeof AuthenticatedAdminRoute
   '/assessment': typeof AuthenticatedAssessmentRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
@@ -132,6 +165,9 @@ export interface FileRoutesByFullPath {
   '/profile': typeof AuthenticatedProfileRoute
   '/recommendations': typeof AuthenticatedRecommendationsRoute
   '/skill-gaps': typeof AuthenticatedSkillGapsRoute
+=======
+  '/skill-gaps': typeof SkillGapsRoute
+>>>>>>> Stashed changes
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -140,8 +176,12 @@ export interface FileRoutesByTo {
   '/features': typeof FeaturesRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/how-it-works': typeof HowItWorksRoute
+  '/learning-path': typeof LearningPathRoute
   '/login': typeof LoginRoute
+  '/profile': typeof ProfileRoute
+  '/recommendations': typeof RecommendationsRoute
   '/register': typeof RegisterRoute
+<<<<<<< Updated upstream
   '/admin': typeof AuthenticatedAdminRoute
   '/assessment': typeof AuthenticatedAssessmentRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
@@ -150,6 +190,9 @@ export interface FileRoutesByTo {
   '/profile': typeof AuthenticatedProfileRoute
   '/recommendations': typeof AuthenticatedRecommendationsRoute
   '/skill-gaps': typeof AuthenticatedSkillGapsRoute
+=======
+  '/skill-gaps': typeof SkillGapsRoute
+>>>>>>> Stashed changes
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -160,8 +203,12 @@ export interface FileRoutesById {
   '/features': typeof FeaturesRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/how-it-works': typeof HowItWorksRoute
+  '/learning-path': typeof LearningPathRoute
   '/login': typeof LoginRoute
+  '/profile': typeof ProfileRoute
+  '/recommendations': typeof RecommendationsRoute
   '/register': typeof RegisterRoute
+<<<<<<< Updated upstream
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/assessment': typeof AuthenticatedAssessmentRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
@@ -170,6 +217,9 @@ export interface FileRoutesById {
   '/_authenticated/profile': typeof AuthenticatedProfileRoute
   '/_authenticated/recommendations': typeof AuthenticatedRecommendationsRoute
   '/_authenticated/skill-gaps': typeof AuthenticatedSkillGapsRoute
+=======
+  '/skill-gaps': typeof SkillGapsRoute
+>>>>>>> Stashed changes
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -180,8 +230,12 @@ export interface FileRouteTypes {
     | '/features'
     | '/forgot-password'
     | '/how-it-works'
+    | '/learning-path'
     | '/login'
+    | '/profile'
+    | '/recommendations'
     | '/register'
+<<<<<<< Updated upstream
     | '/admin'
     | '/assessment'
     | '/dashboard'
@@ -189,6 +243,8 @@ export interface FileRouteTypes {
     | '/opportunities'
     | '/profile'
     | '/recommendations'
+=======
+>>>>>>> Stashed changes
     | '/skill-gaps'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -198,8 +254,12 @@ export interface FileRouteTypes {
     | '/features'
     | '/forgot-password'
     | '/how-it-works'
+    | '/learning-path'
     | '/login'
+    | '/profile'
+    | '/recommendations'
     | '/register'
+<<<<<<< Updated upstream
     | '/admin'
     | '/assessment'
     | '/dashboard'
@@ -207,6 +267,8 @@ export interface FileRouteTypes {
     | '/opportunities'
     | '/profile'
     | '/recommendations'
+=======
+>>>>>>> Stashed changes
     | '/skill-gaps'
   id:
     | '__root__'
@@ -217,8 +279,12 @@ export interface FileRouteTypes {
     | '/features'
     | '/forgot-password'
     | '/how-it-works'
+    | '/learning-path'
     | '/login'
+    | '/profile'
+    | '/recommendations'
     | '/register'
+<<<<<<< Updated upstream
     | '/_authenticated/admin'
     | '/_authenticated/assessment'
     | '/_authenticated/dashboard'
@@ -227,6 +293,9 @@ export interface FileRouteTypes {
     | '/_authenticated/profile'
     | '/_authenticated/recommendations'
     | '/_authenticated/skill-gaps'
+=======
+    | '/skill-gaps'
+>>>>>>> Stashed changes
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -237,8 +306,12 @@ export interface RootRouteChildren {
   FeaturesRoute: typeof FeaturesRoute
   ForgotPasswordRoute: typeof ForgotPasswordRoute
   HowItWorksRoute: typeof HowItWorksRoute
+  LearningPathRoute: typeof LearningPathRoute
   LoginRoute: typeof LoginRoute
+  ProfileRoute: typeof ProfileRoute
+  RecommendationsRoute: typeof RecommendationsRoute
   RegisterRoute: typeof RegisterRoute
+  SkillGapsRoute: typeof SkillGapsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -292,11 +365,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HowItWorksRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/learning-path': {
+      id: '/learning-path'
+      path: '/learning-path'
+      fullPath: '/learning-path'
+      preLoaderRoute: typeof LearningPathRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/login': {
       id: '/login'
       path: '/login'
       fullPath: '/login'
       preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/recommendations': {
+      id: '/recommendations'
+      path: '/recommendations'
+      fullPath: '/recommendations'
+      preLoaderRoute: typeof RecommendationsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/register': {
@@ -306,6 +400,7 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RegisterRouteImport
       parentRoute: typeof rootRouteImport
     }
+<<<<<<< Updated upstream
     '/_authenticated/admin': {
       id: '/_authenticated/admin'
       path: '/admin'
@@ -361,6 +456,14 @@ declare module '@tanstack/react-router' {
       fullPath: '/skill-gaps'
       preLoaderRoute: typeof AuthenticatedSkillGapsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
+=======
+    '/skill-gaps': {
+      id: '/skill-gaps'
+      path: '/skill-gaps'
+      fullPath: '/skill-gaps'
+      preLoaderRoute: typeof SkillGapsRouteImport
+      parentRoute: typeof rootRouteImport
+>>>>>>> Stashed changes
     }
   }
 }
@@ -398,8 +501,12 @@ const rootRouteChildren: RootRouteChildren = {
   FeaturesRoute: FeaturesRoute,
   ForgotPasswordRoute: ForgotPasswordRoute,
   HowItWorksRoute: HowItWorksRoute,
+  LearningPathRoute: LearningPathRoute,
   LoginRoute: LoginRoute,
+  ProfileRoute: ProfileRoute,
+  RecommendationsRoute: RecommendationsRoute,
   RegisterRoute: RegisterRoute,
+  SkillGapsRoute: SkillGapsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

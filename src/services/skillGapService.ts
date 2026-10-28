@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 /**
  * LIFEPath AI — Skill-Gap Analysis Service (Module 8)
  *
@@ -520,4 +521,24 @@ BEGIN
   END IF;
 END $$;
 `;
+=======
+export type SkillGap = {
+  pathway: string;
+  matched_skills: string[];
+  missing_skills: string[];
+  coverage_percentage: number;
+};
+
+const API_URL = (import.meta.env as Record<string, string>)['VITE_API_URL'] || 'http://127.0.0.1:8000';
+
+export async function getSkillGaps(userId: string): Promise<SkillGap[]> {
+  try {
+    const res = await fetch(`${API_URL}/api/skill-gaps/${userId}`);
+    if (!res.ok) return [];
+    const data = await res.json();
+    return data.skill_gaps || [];
+  } catch {
+    return [];
+  }
+>>>>>>> Stashed changes
 }

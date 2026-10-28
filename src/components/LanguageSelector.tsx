@@ -1,5 +1,5 @@
 import { useLanguage } from "@/context/LanguageContext";
-import { languages } from "@/translations";
+import { supportedLanguages } from "@/translations";
 import { cn } from "@/lib/utils";
 
 export function LanguageSelector({ className }: { className?: string }) {
@@ -11,7 +11,7 @@ export function LanguageSelector({ className }: { className?: string }) {
       aria-label={t("lang.label")}
       className={cn("inline-flex items-center rounded-full bg-card p-1 text-[13px] ring-1 ring-border", className)}
     >
-      {languages.map((item) => {
+      {supportedLanguages.map((item) => {
         const active = item.code === language;
         return (
           <button
@@ -24,7 +24,7 @@ export function LanguageSelector({ className }: { className?: string }) {
               active ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground",
             )}
           >
-            {item.label}
+            {item.nativeName}
           </button>
         );
       })}
