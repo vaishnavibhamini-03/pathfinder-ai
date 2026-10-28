@@ -1,16 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { EmptyStudentPage } from "@/pages/EmptyStudentPage";
+import { LearningPathPage } from "@/pages/LearningPath";
 
 export const Route = createFileRoute("/_authenticated/learning-path")({
   head: () => ({
     meta: [
-      { title: "Learning Path — LIFEPath AI" },
-      { name: "description", content: "Your step-by-step learning path after completing your skill assessment." },
-      { property: "og:title", content: "Learning Path — LIFEPath AI" },
-      { property: "og:description", content: "Your step-by-step learning path after completing your skill assessment." },
+      { title: "NSQF Qualification Alignment — LIFEPath AI" },
+      { name: "description", content: "Explore NSQF national vocational qualifications aligned with your livelihood pathways." },
+      { property: "og:title", content: "NSQF Qualification Alignment — LIFEPath AI" },
+      { property: "og:description", content: "Explore NSQF national vocational qualifications aligned with your livelihood pathways." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
   }),
-  component: () => <EmptyStudentPage type="learning" />,
+  component: () => <LearningPathPage />,
 });

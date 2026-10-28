@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { BookOpen, ClipboardList, Clock3, Languages, Route as RouteIcon, Sparkles, Target, User } from "lucide-react";
+import { BookOpen, Briefcase, ClipboardList, Clock3, Languages, Route as RouteIcon, Sparkles, Target, User } from "lucide-react";
 import { ButtonLink } from "@/components/Button";
 import { Card } from "@/components/Card";
 import { useAuth } from "@/context/AuthContext";
@@ -8,12 +8,13 @@ import { getAssessment, type AssessmentState } from "@/services/assessmentServic
 import { getProfile, type StudentProfile } from "@/services/profileService";
 import type { TranslationKey } from "@/translations";
 
-const featureCards: { icon: typeof User; title: TranslationKey; text: TranslationKey; action: TranslationKey; to: "/profile" | "/assessment" | "/recommendations" | "/skill-gaps" | "/learning-path" }[] = [
+const featureCards: { icon: typeof User; title: TranslationKey; text: TranslationKey; action: TranslationKey; to: "/profile" | "/assessment" | "/recommendations" | "/skill-gaps" | "/learning-path" | "/opportunities" }[] = [
   { icon: User, title: "dashboard.profile.title", text: "dashboard.profile.text", action: "dashboard.profile.action", to: "/profile" },
   { icon: ClipboardList, title: "dashboard.assessment.title", text: "dashboard.assessment.text", action: "dashboard.assessment.action", to: "/assessment" },
   { icon: Sparkles, title: "dashboard.recommendations.title", text: "dashboard.recommendations.text", action: "dashboard.recommendations.action", to: "/recommendations" },
   { icon: Target, title: "dashboard.gaps.title", text: "dashboard.gaps.text", action: "dashboard.gaps.action", to: "/skill-gaps" },
   { icon: RouteIcon, title: "dashboard.path.title", text: "dashboard.path.text", action: "dashboard.path.action", to: "/learning-path" },
+  { icon: Briefcase, title: "dashboard.opportunities.title", text: "dashboard.opportunities.text", action: "dashboard.opportunities.action", to: "/opportunities" },
 ];
 
 export function DashboardPage() {

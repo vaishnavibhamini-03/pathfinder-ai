@@ -1,0 +1,10 @@
+﻿qualification_title,qualification_code,sector,job_role,nsqf_level,duration_hours,awarding_body,qualification_status,validity_end_date,official_source_url,review_notes
+Paddy Cultivator,AGR/Q0101,Agriculture,Paddy Cultivator,3,270,ASCI,Needs current NQR verification,2028-05-08,https://asci-india.com/standards-qp-nos.php,Verify current version/status before production.
+Pulses Cultivator,AGR/Q0104,Agriculture,Pulses Cultivator,3,270,ASCI,Needs current NQR verification,2028-02-18,https://asci-india.com/standards-qp-nos.php,Verify current version/status before production.
+Cotton Cultivator,AGR/Q0202,Agriculture,Cotton Cultivator,3,270,ASCI,Needs current NQR verification,2028-02-18,https://asci-india.com/standards-qp-nos.php,Verify current version/status before production.
+Oilseed Crop Grower,AGR/Q0201,Agriculture,Oilseed Crop Grower,4,390,ASCI,Needs current NQR verification,2028-02-18,https://asci-india.com/standards-qp-nos.php,Verify version and duration.
+Organic Grower,AGR/Q1201,Agriculture,Organic Grower,4,390,ASCI,Needs current NQR verification,2028-02-18,https://asci-india.com/standards-qp-nos.php,Verify current version/status before production.
+Assistant Electrician,CON/Q0602 V2.0,Construction,Assistant Electrician,3,390,CSDCI,Needs current NQR verification,,https://nqr.gov.in/qualifications/4218,Verify active status and version.
+Self Employed Tailor,AMH/Q1947,Apparel,Self Employed Tailor,3,270,AMHSSC,Needs current NQR verification,,https://www.nqr.gov.in/qualifications/10200,Verify active status and version.
+Certified Data Entry and Office Assistant (Upskilling),,IT-ITeS,Data Entry and Office Assistant,,210,NIELIT,Needs status verification; validity date is past,2025-08-25,https://www.nqr.gov.in/qualifications/3407,Do not assume current; code/level intentionally blank.
+Course on Computer Concepts (CCC),,IT-ITeS,Basic Computer Skills,,90,NIELIT,Needs status verification; validity date is past,2026-08-31,https://www.nqr.gov.in/qualifications/9878,Do not assume current; code/level intentionally blank.

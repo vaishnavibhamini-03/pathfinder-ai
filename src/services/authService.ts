@@ -9,12 +9,15 @@
  * Future user shape: { id, full_name, identifier, preferred_language, created_at }
  */
 
+import { trackAnalyticsEvent } from "./adminService";
+
 export type AuthUser = {
   id: string;
   full_name: string;
   identifier: string;
   preferred_language: string;
   created_at: string;
+  role?: "admin" | "student" | "counselor";
 };
 
 export type AuthResult<T = AuthUser> = { ok: true; data: T } | { ok: false; code: AuthErrorCode };
@@ -87,6 +90,12 @@ export async function registerUser(input: {
   };
   write(USERS_KEY, [...users, user]);
   write(SESSION_KEY, publicUser(user));
+  try {
+    void trackAnalyticsEvent({
+      event_name: "user_registered",
+      userId: user.id,
+    });
+  } catch {}
   return { ok: true, data: publicUser(user) };
 }
 

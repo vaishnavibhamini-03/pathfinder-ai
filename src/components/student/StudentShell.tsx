@@ -1,6 +1,19 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, Outlet, useNavigate } from "@tanstack/react-router";
-import { BookOpen, ClipboardList, LayoutDashboard, LogOut, Menu, Route as RouteIcon, Sparkles, Target, User, X } from "lucide-react";
+import {
+  BookOpen,
+  Briefcase,
+  ClipboardList,
+  LayoutDashboard,
+  LogOut,
+  Menu,
+  Route as RouteIcon,
+  ShieldCheck,
+  Sparkles,
+  Target,
+  User,
+  X,
+} from "lucide-react";
 import { Button } from "@/components/Button";
 import { LanguageSelector } from "@/components/LanguageSelector";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -9,13 +22,28 @@ import { useAuth } from "@/context/AuthContext";
 import { useLanguage } from "@/context/LanguageContext";
 import type { TranslationKey } from "@/translations";
 
-const links: { to: "/dashboard" | "/profile" | "/assessment" | "/recommendations" | "/skill-gaps" | "/learning-path"; key: TranslationKey; icon: typeof User }[] = [
+type NavLinkItem = {
+  to:
+    | "/dashboard"
+    | "/profile"
+    | "/assessment"
+    | "/recommendations"
+    | "/skill-gaps"
+    | "/learning-path"
+    | "/opportunities"
+    | "/admin";
+  key: TranslationKey;
+  icon: typeof User;
+};
+
+const baseLinks: NavLinkItem[] = [
   { to: "/dashboard", key: "studentNav.dashboard", icon: LayoutDashboard },
   { to: "/profile", key: "studentNav.profile", icon: User },
   { to: "/assessment", key: "studentNav.assessment", icon: ClipboardList },
   { to: "/recommendations", key: "studentNav.recommendations", icon: Sparkles },
   { to: "/skill-gaps", key: "studentNav.skillGaps", icon: Target },
   { to: "/learning-path", key: "studentNav.learningPath", icon: RouteIcon },
+  { to: "/opportunities", key: "studentNav.opportunities", icon: Briefcase },
 ];
 
 export function StudentShell() {
@@ -23,7 +51,35 @@ export function StudentShell() {
   const { t } = useLanguage();
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
-  const initials = useMemo(() => user?.full_name.split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0]).join("").toUpperCase() ?? "", [user]);
+  const initials = useMemo(
+    () =>
+      user?.full_name
+        .split(/\s+/)
+        .filter(Boolean)
+        .slice(0, 2)
+        .map((part) => part[0])
+        .join("")
+        .toUpperCase() ?? "",
+    [user]
+  );
+
+  const isAdmin = useMemo(
+    () =>
+      user?.role === "admin" ||
+      user?.identifier === "admin@lifepath.ai" ||
+      (user as any)?.email === "admin@lifepath.ai",
+    [user]
+  );
+
+  const links = useMemo<NavLinkItem[]>(() => {
+    if (isAdmin) {
+      return [
+        ...baseLinks,
+        { to: "/admin", key: "studentNav.admin", icon: ShieldCheck },
+      ];
+    }
+    return baseLinks;
+  }, [isAdmin]);
 
   useEffect(() => {
     if (ready && !user) void navigate({ to: "/login", replace: true });
@@ -46,7 +102,12 @@ export function StudentShell() {
   const nav = (
     <nav aria-label={t("studentNav.label")} className="grid gap-1.5">
       {links.map(({ to, key, icon: Icon }) => (
-        <Link key={to} to={to} onClick={() => setOpen(false)} className="flex min-h-11 items-center gap-3 rounded-lg px-3 text-[15px] font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground data-[status=active]:bg-primary data-[status=active]:text-primary-foreground">
+        <Link
+          key={to}
+          to={to}
+          onClick={() => setOpen(false)}
+          className="flex min-h-11 items-center gap-3 rounded-lg px-3 text-[15px] font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground data-[status=active]:bg-primary data-[status=active]:text-primary-foreground"
+        >
           <Icon className="size-[18px] shrink-0" aria-hidden="true" />
           {t(key)}
         </Link>
@@ -59,8 +120,15 @@ export function StudentShell() {
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-border bg-card p-5 md:flex">
         <Wordmark />
         <div className="mt-8 flex items-center gap-3 border-b border-border pb-5">
-          <span className="grid size-11 shrink-0 place-items-center rounded-full bg-primary text-sm font-semibold text-primary-foreground">{initials}</span>
-          <div className="min-w-0"><p className="truncate text-sm font-semibold">{user.full_name}</p><p className="truncate text-xs text-muted-foreground">{t("studentNav.student")}</p></div>
+          <span className="grid size-11 shrink-0 place-items-center rounded-full bg-primary text-sm font-semibold text-primary-foreground">
+            {initials}
+          </span>
+          <div className="min-w-0">
+            <p className="truncate text-sm font-semibold">{user.full_name}</p>
+            <p className="truncate text-xs text-muted-foreground">
+              {isAdmin ? t("studentNav.adminRole") : t("studentNav.student")}
+            </p>
+          </div>
         </div>
         <div className="mt-5 flex-1">{nav}</div>
         <div className="grid gap-3 border-t border-border pt-5">
