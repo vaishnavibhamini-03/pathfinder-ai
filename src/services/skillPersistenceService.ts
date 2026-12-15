@@ -193,7 +193,8 @@ export async function saveUserSkills(
 
       const { error } = await supabase
         .from("user_skills" as any)
-        .upsert(recordsToUpsert, { onConflict: "user_id,skill_id" });
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        .upsert(recordsToUpsert as any, { onConflict: "user_id,skill_id" });
 
       if (!error) {
         return { ok: true, source: "supabase", count: cleanSkills.length };
@@ -272,7 +273,8 @@ export async function syncCatalogWithSupabase(): Promise<{
         description: s.description,
       }));
 
-      const { error: insertErr } = await supabase.from("skill_catalog" as any).insert(rows);
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const { error: insertErr } = await supabase.from("skill_catalog" as any).insert(rows as any);
       if (!insertErr) {
         return { ok: true, count: rows.length, message: `Seeded ${rows.length} canonical skills into skill_catalog.` };
       }

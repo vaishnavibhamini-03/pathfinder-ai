@@ -1,8 +1,10 @@
-<<<<<<< Updated upstream
-import type { StructuredAssessmentProfile, AdaptiveMessage } from "./adaptiveAssessmentService";
-import { createEmptyStructuredProfile } from "./adaptiveAssessmentService";
+import {
+  createEmptyStructuredProfile,
+  type AdaptiveMessage,
+  type StructuredAssessmentProfile,
+} from "./adaptiveAssessmentService";
 import { trackAnalyticsEvent } from "./adminService";
-=======
+
 export type MultilingualText = {
   en: string;
   te: string;
@@ -23,7 +25,6 @@ export const MOCK_QUESTIONS: AssessmentQuestion[] = [
   { questionId: 'q7', text: { en: 'Are you open to relocating for training or job opportunities?', te: 'శిక్షణ లేదా ఉద్యోగ అవకాశాల కోసం మీరు వేరే ప్రదేశానికి వెళ్ళడానికి సిద్ధంగా ఉన్నారా?' } },
   { questionId: 'q8', text: { en: 'Thank you. Is there anything else you would like to add before we generate your recommendations?', te: 'ధన్యవాదాలు. మేము మీ సిఫార్సులను రూపొందించే ముందు మీరు ఇంకేమైనా చెప్పాలనుకుంటున్నారా?' } }
 ];
->>>>>>> Stashed changes
 
 export type AssessmentAnswer = { question: number; value: string };
 
@@ -54,6 +55,7 @@ export type ExtractedProfileDraft = {
 };
 
 const API_URL = (import.meta.env as Record<string, string>)['VITE_API_URL'] || 'http://127.0.0.1:8000';
+const STORAGE_PREFIX = "lifepath_assessment_";
 
 export function emptyAssessment(): AssessmentState {
   return {
@@ -70,7 +72,6 @@ export function emptyAssessment(): AssessmentState {
   };
 }
 
-<<<<<<< Updated upstream
 export function getAssessment(userId: string): AssessmentState {
   if (typeof window === "undefined") return emptyAssessment();
   try {
@@ -88,6 +89,12 @@ export function getAssessment(userId: string): AssessmentState {
   } catch {
     return emptyAssessment();
   }
+}
+
+export function restartAssessment(userId: string): AssessmentState {
+  const fresh = emptyAssessment();
+  saveAssessment(userId, fresh);
+  return fresh;
 }
 
 export function saveAssessment(userId: string, state: AssessmentState): boolean {
@@ -113,22 +120,6 @@ export function saveAssessment(userId: string, state: AssessmentState): boolean 
   } catch {
     return false;
   }
-=======
-export async function getAssessment(userId: string): Promise<AssessmentState> {
-  // We can fetch an active assessment if needed, returning empty for now
-  return emptyAssessment(); 
-}
-
-export async function startAssessment(userId: string): Promise<string> {
-  const res = await fetch(`${API_URL}/api/assessment/start`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ user_id: userId })
-  });
-  if (!res.ok) throw new Error("Could not start assessment");
-  const data = await res.json();
-  return data.session_id;
->>>>>>> Stashed changes
 }
 
 export async function submitResponse(sessionId: string, questionId: string, response: string, language: string): Promise<void> {

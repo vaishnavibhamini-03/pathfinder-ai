@@ -1,4 +1,3 @@
-<<<<<<< Updated upstream
 /**
  * LIFEPath AI — Learning Path & NSQF Qualification Alignment Page (Modules 10 & 11)
  *
@@ -188,64 +187,5 @@ export function LearningPathPage() {
         />
       )}
     </div>
-=======
-import { useEffect, useState } from "react";
-import { StudentLayout } from "@/components/student/StudentLayout";
-import { EmptyStudentPage } from "./EmptyStudentPage";
-import { getLearningPaths, type LearningPath } from "@/services/learningPathService";
-import { useAuth } from "@/context/AuthContext";
-import { Card } from "@/components/Card";
-import { useLanguage } from "@/context/LanguageContext";
-
-export function LearningPathPage() {
-  const { user } = useAuth();
-  const { t } = useLanguage();
-  const [paths, setPaths] = useState<LearningPath[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    if (user) {
-      getLearningPaths(user.id).then(data => {
-        setPaths(data);
-        setLoading(false);
-      });
-    }
-  }, [user]);
-
-  if (loading) return <StudentLayout><div className="p-10 text-center text-muted-foreground">{t("learningpath.preparing") || "Preparing your learning path..."}</div></StudentLayout>;
-
-  if (paths.length === 0) return <EmptyStudentPage type="learning-path" />;
-
-  return (
-    <StudentLayout>
-      <div className="mx-auto max-w-5xl px-4 py-7 sm:px-7 sm:py-10 lg:px-10">
-        <header className="mb-8">
-          <h1 className="text-3xl font-semibold sm:text-4xl">{t("learningpath.title") || "Learning Path"}</h1>
-        </header>
-
-        <div className="grid gap-8">
-          {paths.map((path, idx) => (
-            <div key={idx}>
-              <h2 className="text-xl font-bold mb-4">{path.pathway}</h2>
-              <div className="space-y-4">
-                {path.steps.map(step => (
-                  <Card key={step.step} className="p-4 flex gap-4 items-start">
-                    <div className="flex-shrink-0 size-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold">
-                      {step.step}
-                    </div>
-                    <div>
-                      <h3 className="font-semibold text-lg">{step.objective}</h3>
-                      <p className="text-muted-foreground">{step.description}</p>
-                    </div>
-                  </Card>
-                ))}
-                {path.steps.length === 0 && <p className="text-muted-foreground">You already have the core skills for this pathway!</p>}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </StudentLayout>
->>>>>>> Stashed changes
   );
 }

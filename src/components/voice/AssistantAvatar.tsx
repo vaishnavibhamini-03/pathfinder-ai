@@ -19,11 +19,7 @@ export function AssistantAvatar({
   statusLabel,
 }: AssistantAvatarProps) {
   // Dimension mappings
-<<<<<<< Updated upstream
   const dimension = size === "sm" ? 36 : size === "lg" ? 84 : 56;
-=======
-  const dimension = size === "sm" ? 44 : size === "lg" ? 88 : 64;
->>>>>>> Stashed changes
 
   return (
     <div

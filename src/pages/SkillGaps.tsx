@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-<<<<<<< Updated upstream
 import { ClipboardList, Compass, Loader2, Sparkles, Target } from "lucide-react";
 import { ButtonLink } from "@/components/Button";
 import { Card } from "@/components/Card";
@@ -169,73 +168,5 @@ export function SkillGapsPage() {
         />
       )}
     </div>
-=======
-import { StudentLayout } from "@/components/student/StudentLayout";
-import { EmptyStudentPage } from "./EmptyStudentPage";
-import { getSkillGaps, type SkillGap } from "@/services/skillGapService";
-import { useAuth } from "@/context/AuthContext";
-import { Card } from "@/components/Card";
-import { useLanguage } from "@/context/LanguageContext";
-
-export function SkillGaps() {
-  const { user } = useAuth();
-  const { t } = useLanguage();
-  const [gaps, setGaps] = useState<SkillGap[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    if (user) {
-      getSkillGaps(user.id).then(data => {
-        setGaps(data);
-        setLoading(false);
-      });
-    }
-  }, [user]);
-
-  if (loading) return <StudentLayout><div className="p-10 text-center text-muted-foreground">{t("skillgaps.calculating") || "Calculating your skill gaps..."}</div></StudentLayout>;
-
-  if (gaps.length === 0) return <EmptyStudentPage type="skill-gaps" />;
-
-  return (
-    <StudentLayout>
-      <div className="mx-auto max-w-5xl px-4 py-7 sm:px-7 sm:py-10 lg:px-10">
-        <header className="mb-8">
-          <h1 className="text-3xl font-semibold sm:text-4xl">{t("skillgaps.title") || "Skill Gaps"}</h1>
-        </header>
-
-        <div className="grid gap-6">
-          {gaps.map((gap, idx) => (
-            <Card key={idx} className="p-6">
-              <h2 className="text-xl font-bold mb-4">{gap.pathway}</h2>
-              <div className="mb-4">
-                <div className="flex justify-between mb-1 text-sm">
-                  <span>Skill Coverage</span>
-                  <span>{gap.coverage_percentage}%</span>
-                </div>
-                <div className="w-full bg-muted rounded-full h-2">
-                  <div className="bg-primary h-2 rounded-full" style={{ width: `${gap.coverage_percentage}%` }}></div>
-                </div>
-              </div>
-              
-              <div className="grid sm:grid-cols-2 gap-4">
-                <div>
-                  <h3 className="font-semibold text-primary mb-2">Matched</h3>
-                  <div className="flex flex-wrap gap-2">
-                    {gap.matched_skills.map(s => <span key={s} className="px-2 py-1 bg-primary/10 text-primary text-sm rounded">{s}</span>)}
-                  </div>
-                </div>
-                <div>
-                  <h3 className="font-semibold text-destructive mb-2">Missing</h3>
-                  <div className="flex flex-wrap gap-2">
-                    {gap.missing_skills.map(s => <span key={s} className="px-2 py-1 bg-destructive/10 text-destructive text-sm rounded">{s}</span>)}
-                  </div>
-                </div>
-              </div>
-            </Card>
-          ))}
-        </div>
-      </div>
-    </StudentLayout>
->>>>>>> Stashed changes
   );
 }

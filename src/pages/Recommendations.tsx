@@ -1,4 +1,3 @@
-<<<<<<< Updated upstream
 /**
  * LIFEPath AI — Recommendations Page (Module 9)
  *
@@ -13,7 +12,7 @@ import { Card } from "@/components/Card";
 import { useAuth } from "@/context/AuthContext";
 import { useLanguage } from "@/context/LanguageContext";
 import { getAssessment } from "@/services/assessmentService";
-import { getProfile } from "@/services/profileService";
+import { getProfile, type StudentProfile } from "@/services/profileService";
 import { extractSkillsFromAssessment } from "@/services/skillNormalizationService";
 import { loadUserSkills, saveUserSkills } from "@/services/skillPersistenceService";
 import {
@@ -34,6 +33,7 @@ export function RecommendationsPage() {
 
   const [isLoading, setIsLoading] = useState(true);
   const [userSkills, setUserSkills] = useState<MappedSkillRecord[]>([]);
+  const [studentProfile, setStudentProfile] = useState<StudentProfile | null>(null);
   const [preferences, setPreferences] = useState<UserRecommendationPreferences>({
     user_id: user?.id || "",
     shortlisted_pathway_ids: [],
@@ -71,10 +71,12 @@ export function RecommendationsPage() {
 
         // 2. Load recommendation preferences
         const loadedPrefs = await loadUserRecommendationPreferences(user.id);
+        const prof = await getProfile(user, language);
 
         if (isMounted) {
           setUserSkills(loadedSkills);
           setPreferences(loadedPrefs);
+          setStudentProfile(prof);
         }
       } finally {
         if (isMounted) {
@@ -91,7 +93,7 @@ export function RecommendationsPage() {
   if (!user) return null;
 
   const assessment = getAssessment(user.id);
-  const studentProfile = getProfile(user, language);
+  // studentProfile loaded from state
 
   // Generate personalized recommendations
   const result: RecommendationResult = generateLivelihoodRecommendations({
@@ -217,70 +219,5 @@ export function RecommendationsPage() {
         />
       )}
     </div>
-=======
-import { useEffect, useState } from "react";
-import { StudentLayout } from "@/components/student/StudentLayout";
-import { EmptyStudentPage } from "./EmptyStudentPage";
-import { getRecommendations, type Recommendation } from "@/services/recommendationService";
-import { useAuth } from "@/context/AuthContext";
-import { Card } from "@/components/Card";
-import { useLanguage } from "@/context/LanguageContext";
-
-export function Recommendations() {
-  const { user } = useAuth();
-  const { t } = useLanguage();
-  const [recs, setRecs] = useState<Recommendation[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    if (user) {
-      getRecommendations(user.id).then(data => {
-        setRecs(data);
-        setLoading(false);
-      });
-    }
-  }, [user]);
-
-  if (loading) return <StudentLayout><div className="p-10 text-center text-muted-foreground">{t("recommendations.analyzing") || "Analyzing your profile..."}</div></StudentLayout>;
-
-  if (recs.length === 0) return <EmptyStudentPage type="recommendations" />;
-
-  return (
-    <StudentLayout>
-      <div className="mx-auto max-w-5xl px-4 py-7 sm:px-7 sm:py-10 lg:px-10">
-        <header className="mb-8">
-          <h1 className="text-3xl font-semibold sm:text-4xl">{t("recommendations.title") || "Your Recommendations"}</h1>
-          <p className="mt-3 text-muted-foreground">{t("recommendations.subtitle") || "Based on your assessment, here are the pathways that align with your profile."}</p>
-        </header>
-
-        <div className="grid gap-6">
-          {recs.map((rec, idx) => (
-            <Card key={idx} className="p-6">
-              <h2 className="text-2xl font-bold mb-2">{rec.pathway}</h2>
-              <p className="text-muted-foreground mb-4">{rec.why_it_matches}</p>
-              
-              <div className="grid sm:grid-cols-2 gap-4 mb-4">
-                <div className="bg-primary/5 p-4 rounded-lg">
-                  <h3 className="font-semibold text-primary mb-2">Matched Skills</h3>
-                  <ul className="list-disc pl-5 text-sm space-y-1">
-                    {rec.matched_skills.map(s => <li key={s}>{s}</li>)}
-                    {rec.matched_skills.length === 0 && <span className="text-muted-foreground">None identified</span>}
-                  </ul>
-                </div>
-                
-                <div className="bg-destructive/5 p-4 rounded-lg">
-                  <h3 className="font-semibold text-destructive mb-2">Skills to Develop</h3>
-                  <ul className="list-disc pl-5 text-sm space-y-1">
-                    {rec.missing_skills.map(s => <li key={s}>{s}</li>)}
-                    {rec.missing_skills.length === 0 && <span className="text-muted-foreground">None identified</span>}
-                  </ul>
-                </div>
-              </div>
-            </Card>
-          ))}
-        </div>
-      </div>
-    </StudentLayout>
->>>>>>> Stashed changes
   );
 }

@@ -1,4 +1,3 @@
-<<<<<<< Updated upstream
 /**
  * LIFEPath AI — Skill-Gap Analysis Service (Module 8)
  *
@@ -235,7 +234,7 @@ export function analyzeSkillGaps(params: {
       evidence: matchedUserSkill?.evidence,
       source_type: matchedUserSkill?.source_type,
       confirmation_status: matchedUserSkill?.confirmation_status,
-      confidence: matchedUserSkill?.confidence,
+      confidence: matchedUserSkill?.confidence ?? undefined,
       reason,
       reason_te: reasonTe,
       priority_rank: priorityRank,
@@ -376,7 +375,8 @@ export async function saveSkillGapAnalysis(
 
       const { error } = await supabase
         .from("user_skill_gaps" as any)
-        .upsert(payload, { onConflict: "user_id,pathway_id" });
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        .upsert(payload as any, { onConflict: "user_id,pathway_id" });
 
       if (!error) {
         return { ok: true, source: "supabase" };
@@ -521,24 +521,4 @@ BEGIN
   END IF;
 END $$;
 `;
-=======
-export type SkillGap = {
-  pathway: string;
-  matched_skills: string[];
-  missing_skills: string[];
-  coverage_percentage: number;
-};
-
-const API_URL = (import.meta.env as Record<string, string>)['VITE_API_URL'] || 'http://127.0.0.1:8000';
-
-export async function getSkillGaps(userId: string): Promise<SkillGap[]> {
-  try {
-    const res = await fetch(`${API_URL}/api/skill-gaps/${userId}`);
-    if (!res.ok) return [];
-    const data = await res.json();
-    return data.skill_gaps || [];
-  } catch {
-    return [];
-  }
->>>>>>> Stashed changes
 }

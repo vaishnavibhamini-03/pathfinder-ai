@@ -1,4 +1,3 @@
-<<<<<<< Updated upstream
 /**
  * LIFEPath AI — Personalized Learning Path Service (Module 11)
  *
@@ -774,29 +773,4 @@ export async function updateLearningStepStatus(params: {
   }
 
   return { ok: true, source: "local_fallback" };
-=======
-export type LearningPathStep = {
-  step: number;
-  objective: string;
-  status: string;
-  description: string;
-};
-
-export type LearningPath = {
-  pathway: string;
-  steps: LearningPathStep[];
-};
-
-const API_URL = (import.meta.env as Record<string, string>)['VITE_API_URL'] || 'http://127.0.0.1:8000';
-
-export async function getLearningPaths(userId: string): Promise<LearningPath[]> {
-  try {
-    const res = await fetch(`${API_URL}/api/learning-path/${userId}`);
-    if (!res.ok) return [];
-    const data = await res.json();
-    return data.learning_paths || [];
-  } catch {
-    return [];
-  }
->>>>>>> Stashed changes
 }

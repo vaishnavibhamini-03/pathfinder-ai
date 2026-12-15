@@ -1,4 +1,3 @@
-<<<<<<< Updated upstream
 /**
  * LIFEPath AI — Personalized Livelihood and Career Recommendations Service (Module 9)
  *
@@ -503,8 +502,8 @@ export function generateLivelihoodRecommendations(
     const rec = evaluatePathwayMatch({
       pathway,
       userSkills,
-      profile,
-      studentProfile,
+      profile: profile ?? null,
+      studentProfile: studentProfile ?? null,
       language,
     });
     rec.is_shortlisted = shortlistedSet.has(pathway.pathway_id);
@@ -634,7 +633,8 @@ export async function saveUserRecommendationPreferences(
 
       const { error } = await supabase
         .from("user_recommendations" as any)
-        .upsert(payload, { onConflict: "user_id" });
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        .upsert(payload as any, { onConflict: "user_id" });
 
       if (!error) {
         return { ok: true, source: "supabase" };
@@ -699,26 +699,4 @@ CREATE POLICY "Users can update own recommendations"
 CREATE INDEX IF NOT EXISTS idx_user_recommendations_user_id 
     ON public.user_recommendations(user_id);
 `.trim();
-=======
-export type Recommendation = {
-  pathway: string;
-  why_it_matches: string;
-  matched_skills: string[];
-  missing_skills: string[];
-  training: string[];
-  nsqf_alignment: Record<string, any>;
-};
-
-const API_URL = (import.meta.env as Record<string, string>)['VITE_API_URL'] || 'http://127.0.0.1:8000';
-
-export async function getRecommendations(userId: string): Promise<Recommendation[]> {
-  try {
-    const res = await fetch(`${API_URL}/api/recommendations/${userId}`);
-    if (!res.ok) return [];
-    const data = await res.json();
-    return data.recommendations || [];
-  } catch {
-    return [];
-  }
->>>>>>> Stashed changes
 }

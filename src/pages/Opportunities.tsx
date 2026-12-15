@@ -87,7 +87,7 @@ export function OpportunitiesPage() {
       setError(null);
 
       try {
-        const prof = getProfile(user, language);
+        const prof = await getProfile(user, language);
         const assess = getAssessment(user.id);
         const { skills } = await loadUserSkills(user.id);
         const userBookmarks = await loadUserBookmarks(user.id);
